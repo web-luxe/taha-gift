@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gift for Taha Malik 🎓</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              SECTION 1: INTRO              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-intro" class="section active">
+    <canvas id="intro-canvas"></canvas>
+    <div class="aurora-bg" id="aurora"></div>
+
+    <div class="intro-content" id="intro-content">
+      <!-- Phase 1: Particles gathering (auto) -->
+
+      <!-- Phase 2: CONGRATULATIONS reveal -->
+      <div class="congrats-wrap" id="congrats-wrap">
+        <div class="congrats-letters" id="congrats-letters"></div>
+        <div class="congrats-glow" id="congrats-glow"></div>
+      </div>
+
+      <!-- Phase 3: Name reveal -->
+      <div class="name-reveal" id="name-reveal">
+        <div class="name-line">Taha Malik</div>
+      </div>
+
+      <!-- Phase 4: Subtitle -->
+      <div class="subtitle-reveal" id="subtitle-reveal">
+        <div class="subtitle-line">A graduation surprise made just for you</div>
+      </div>
+
+      <!-- Phase 5: Loading card -->
+      <div class="loading-card" id="loading-card">
+        <div class="loading-card-inner">
+          <div class="loading-icon">🎓</div>
+          <div class="loading-steps" id="loading-steps">
+            <div class="loading-step" id="ls-1">Accessing Graduation File...</div>
+            <div class="loading-step" id="ls-2">Verifying Achievements...</div>
+            <div class="loading-step" id="ls-3">Loading Memories...</div>
+            <div class="loading-step" id="ls-4">Preparing Your Gift...</div>
+          </div>
+          <div class="loading-bar-wrap">
+            <div class="loading-bar-track">
+              <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            </div>
+            <div class="loading-bar-pct" id="loading-bar-pct">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           SECTION 2: QUESTION              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-question" class="section">
+    <canvas id="q-canvas"></canvas>
+    <div class="aurora-bg"></div>
+
+    <div class="question-container">
+      <div class="glass-card question-card" id="question-card">
+        <div class="card-deco-top"></div>
+        <div class="card-icon">💙</div>
+        <h2 class="question-title">How much do you know that you are special to Anissa?</h2>
+        <p class="question-sub">Be honest... this answer is important 😏</p>
+        <div class="question-buttons" id="q-buttons">
+          <button class="lux-btn" onclick="answerQuestion(this)">I know very well 😎</button>
+          <button class="lux-btn" onclick="answerQuestion(this)">Maybe a little 😂</button>
+          <button class="lux-btn" onclick="answerQuestion(this)">I had no idea 🤣</button>
+        </div>
+        <div class="answer-reveal" id="answer-reveal">
+          <div class="wrong-answer" id="wrong-answer">Wrong answer 😅</div>
+          <div class="correct-message" id="correct-message">
+            Anissa appreciates you more than you think. ❤️
+          </div>
+          <button class="lux-btn lux-btn--primary continue-btn" id="q-continue-btn" onclick="goToVideo()">
+            <span>Continue</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--          SECTION 3: VIDEO GIFT             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-video" class="section">
+    <canvas id="v-canvas"></canvas>
+    <div class="aurora-bg"></div>
+
+    <div class="video-container">
+      <div class="video-section-title">
+        <h1 class="vs-title">Your Graduation Gift</h1>
+        <p class="vs-sub">A story made just for you</p>
+      </div>
+
+      <div class="video-frame-wrap" id="video-frame-wrap">
+        <div class="video-glow-ring"></div>
+        <div class="video-glass-frame" id="video-glass-frame">
+  <!-- Replace this area with the real AI graduation video later -->
+  <div class="video-inner-content" id="video-inner-content">
+
+    <video class="gift-video" id="gift-video" controls playsinline>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+
+  </div>
+</div>
+            <div class="video-play-btn" id="video-play-btn" onclick="startVideoExperience()">
+              <div class="play-ring"></div>
+              <div class="play-ring play-ring--2"></div>
+              <div class="play-icon">▶</div>
+            </div>
+          </div>
+          <!-- Playback overlay -->
+          <div class="video-playing-overlay" id="video-playing-overlay">
+            <div class="playing-text" id="playing-text">Playing your story...</div>
+            <div class="playing-bar-wrap">
+              <div class="playing-bar-track">
+                <div class="playing-bar-fill" id="playing-bar-fill"></div>
+              </div>
+              <div class="playing-time" id="playing-time">0:00 / 0:08</div>
+            </div>
+            <div class="scan-line"></div>
+          </div>
+          <div class="video-cap-1 float-cap">🎓</div>
+          <div class="video-cap-2 float-cap">🎓</div>
+          <div class="video-cap-3 float-cap">🎓</div>
+        </div>
+      </div>
+
+      <button class="lux-btn lux-btn--primary start-gift-btn" id="start-gift-btn" onclick="startVideoExperience()">
+        <span>Start the Gift</span>
+        <span class="btn-arrow">✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--         SECTION 4: MESSAGE CARD            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-message" class="section">
+    <canvas id="m-canvas"></canvas>
+    <div class="aurora-bg"></div>
+    <div class="message-spotlight"></div>
+
+    <div class="message-container">
+      <div class="glass-card message-card" id="message-card">
+        <div class="msg-deco-top">
+          <div class="msg-cap-icon">🎓</div>
+          <div class="msg-from">A message from Anissa</div>
+        </div>
+        <div class="msg-divider"></div>
+        <div class="msg-body" id="msg-body">
+          <div class="typewriter-text" id="typewriter-text"></div>
+          <span class="cursor" id="cursor">|</span>
+        </div>
+        <div class="msg-continue-wrap" id="msg-continue-wrap">
+          <button class="lux-btn lux-btn--primary" onclick="goToEnding()">
+            <span>Continue</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--          SECTION 5: FINAL ENDING           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="section-ending" class="section">
+    <canvas id="e-canvas"></canvas>
+    <div class="aurora-bg aurora-bg--ending"></div>
+
+    <div class="ending-container">
+      <div class="ending-line" id="el-1">The Best Is Yet To Come</div>
+      <div class="ending-line ending-line--main" id="el-2">Congratulations Taha Malik 🎓</div>
+      <div class="ending-line ending-line--sub" id="el-3">Thank you for making Zahra smile ❤️</div>
+      <div class="ending-line ending-line--sign" id="el-4">With love, Anissa</div>
+      <div class="ending-hearts" id="ending-hearts"></div>
+      <button class="lux-btn lux-btn--primary replay-btn" id="replay-btn" onclick="replayGift()">
+        <span>↺ Replay Gift</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
